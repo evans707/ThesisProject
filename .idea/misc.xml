@@ -6,7 +6,13 @@
     <option name="originalFiles">
       <list>
         <option value="$PROJECT_DIR$/api-and-language-processing/pom.xml" />
+        <option value="$PROJECT_DIR$/thesis-project/pom.xml" />
       </list>
+    </option>
+    <option name="ignoredFiles">
+      <set>
+        <option value="$PROJECT_DIR$/api-and-language-processing/pom.xml" />
+      </set>
     </option>
   </component>
   <component name="ProjectRootManager" version="2" languageLevel="JDK_25" default="true" project-jdk-name="openjdk-25" project-jdk-type="JavaSDK">

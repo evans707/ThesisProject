@@ -1,10 +1,10 @@
-package com.haruki.api_and_language_processing;
+package jp.ac.dendai.thesis_project;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ApiAndLanguageProcessingApplicationTests {
+class ThesisProjectApplicationTests {
 
 	@Test
 	void contextLoads() {
