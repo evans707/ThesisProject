@@ -2,11 +2,40 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>Music generation based on public opinion</title>
+    <title>Generative Music Architecture</title>
+    <style>
+        body { font-family: sans-serif; background: #222; color: #ddd; text-align: center; padding-top: 50px; }
+        .controls { background: #333; padding: 20px; border-radius: 8px; width: 400px; margin: 0 auto; }
+        input[type="range"] { width: 100%; margin: 15px 0; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; font-size: 16px; font-weight: bold;}
+    </style>
+  <script type="module" crossorigin th:src="@{/js/index-CbGC_fI-.js}"></script>
 </head>
 <body>
-    <h1>It's Music generation based on public opinion</h1>
-    <input type="button" value="play" id="play-button">
-    <input type="button" value="stop" id="stop-button">
+<div class="controls">
+    <h1>Music Generator</h1>
+
+    <div>
+        <label>感情値 (Negative ↔ Positive)</label>
+        <input type="range" id="emotion-slider" min="-1" max="1" step="0.1" value="0">
+        <span id="emotion-val">0.0</span>
+    </div>
+    <div>
+        <button id="play-btn">PLAY</button>
+        <button id="stop-btn">STOP</button>
+    </div>
+    <div style="margin: 15px 0;">
+        <label for="key-select">Key (調性): </label>
+        <select id="key-select">
+            <option value="C">C Major</option>
+            <option value="D">D Major</option>
+            <option value="E">E Major</option>
+            <option value="F">F Major</option>
+            <option value="G">G Major</option>
+            <option value="A">A Major</option>
+            <option value="B">B Major</option>
+        </select>
+    </div>
+</div>
 </body>
 </html>
