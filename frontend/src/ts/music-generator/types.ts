@@ -13,7 +13,7 @@ export type GenerationContext = {
     lastNote: string;
     lowerVoiceNote?: string;
     rootNote?: string;
-    currentKey: string; // ★追加：曲全体のキー（調）
+    currentKey: string;
 };
 
 export interface GenerativeStrategy {

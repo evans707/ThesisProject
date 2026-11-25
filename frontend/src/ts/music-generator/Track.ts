@@ -1,4 +1,4 @@
-import type { Instrument, GenerativeStrategy, GenerationContext } from './types';
+import type { Instrument, GenerativeStrategy, GenerationContext, GeneratedNote } from './types';
 
 export class Track {
     public name: string;
@@ -14,8 +14,13 @@ export class Track {
         this.currentNote = initialNote;
     }
 
-    // ★修正：currentKey を受け取ってContextに渡す
-    public scheduleNextNote(timeToPlay: number, emotionValue: number, lowerVoiceNote?: string, rootNote?: string, currentKey: string = "C"): number {
+    public scheduleNextNote(
+        timeToPlay: number,
+        emotionValue: number,
+        lowerVoiceNote?: string,
+        rootNote?: string,
+        currentKey: string = "C"
+    ): GeneratedNote {
         const context: GenerationContext = { emotionValue, lastNote: this.currentNote, lowerVoiceNote, rootNote, currentKey };
         const result = this.strategy.generateNext(context);
 
@@ -25,7 +30,7 @@ export class Track {
             this.currentNote = result.note;
         }
 
-        return result.durationSec;
+        return result;
     }
 
     public stop() {
