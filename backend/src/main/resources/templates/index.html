@@ -9,7 +9,7 @@
         input[type="range"] { width: 100%; margin: 15px 0; }
         button { padding: 10px 20px; margin: 5px; cursor: pointer; font-size: 16px; font-weight: bold;}
     </style>
-  <script type="module" crossorigin th:src="@{/js/index-CbGC_fI-.js}"></script>
+    <script type="module" crossorigin th:src="@{/js/index-BTXpM-jC.js}"></script>
 </head>
 <body>
 <div class="controls">
@@ -21,20 +21,29 @@
         <span id="emotion-val">0.0</span>
     </div>
     <div>
+        <label for="key-select">Key (調性): </label>
+        <select id="key-select">
+            <option value="C" selected>C Major</option>
+            <option value="C#">C# Major</option>
+            <option value="D">D Major</option>
+            <option value="D#">D# Major</option>
+            <option value="E">E Major</option>
+            <option value="F">F Major</option>
+            <option value="F#">F# Major</option>
+            <option value="G">G Major</option>
+            <option value="G#">G# Major</option>
+            <option value="A">A Major</option>
+            <option value="A#">A# Major</option>
+            <option value="B">B Major</option>
+        </select>
+    </div>
+    <div>
         <button id="play-btn">PLAY</button>
         <button id="stop-btn">STOP</button>
     </div>
-    <div style="margin: 15px 0;">
-        <label for="key-select">Key (調性): </label>
-        <select id="key-select">
-            <option value="C">C Major</option>
-            <option value="D">D Major</option>
-            <option value="E">E Major</option>
-            <option value="F">F Major</option>
-            <option value="G">G Major</option>
-            <option value="A">A Major</option>
-            <option value="B">B Major</option>
-        </select>
+    <div style="margin-top: 12px;">
+        <button id="download-midi-btn" type="button">Download MIDI (.mid)</button>
+        <span id="midi-status" style="margin-left: 8px;">記録済みノート数: 0</span>
     </div>
 </div>
 </body>

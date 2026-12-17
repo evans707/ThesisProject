@@ -2,6 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/OsetiWorker/OsetiWorker.iml" filepath="$PROJECT_DIR$/OsetiWorker/OsetiWorker.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/ThesisProject.iml" filepath="$PROJECT_DIR$/.idea/ThesisProject.iml" />
       <module fileurl="file://$PROJECT_DIR$/frontend/frontend.iml" filepath="$PROJECT_DIR$/frontend/frontend.iml" />
     </modules>

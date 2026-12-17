@@ -15,7 +15,7 @@ const stopButton = document.getElementById('stop-btn') as HTMLButtonElement | nu
 const downloadMidiButton = document.getElementById('download-midi-btn') as HTMLButtonElement | null;
 const midiStatusDisplay = document.getElementById('midi-status') as HTMLElement | null;
 const emotionSlider = document.getElementById('emotion-slider') as HTMLInputElement | null;
-const emotionValueDisplay = document.getElementById('emotion-value') as HTMLElement | null;
+const emotionValueDisplay = document.getElementById('emotion-val') as HTMLElement | null;
 const keySelect = document.getElementById('key-select') as HTMLSelectElement | null;
 
 function initSystem() {
@@ -113,3 +113,62 @@ keySelect?.addEventListener('change', (e) => {
         scheduler.currentKey = (e.target as HTMLSelectElement).value;
     }
 });
+
+function applyEmotionValue(val: number) {
+    if (Number.isNaN(val)) return;
+    const clamped = Math.max(-1.0, Math.min(1.0, val));
+    const formatted = clamped.toFixed(2);
+
+    if (emotionSlider) {
+        emotionSlider.value = formatted;
+    }
+
+    if (emotionValueDisplay) {
+        if (emotionValueDisplay instanceof HTMLInputElement) {
+            emotionValueDisplay.value = formatted;
+        } else {
+            emotionValueDisplay.textContent = formatted;
+        }
+    }
+
+    if (scheduler) {
+        scheduler.emotionValue = clamped;
+    }
+}
+
+if (emotionSlider) {
+    applyEmotionValue(parseFloat(emotionSlider.value));
+}
+
+emotionSlider?.addEventListener('input', (e) => {
+    const val = parseFloat((e.target as HTMLInputElement).value);
+    applyEmotionValue(val);
+});
+
+function connectEmotionWebSocket() {
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const wsUrl = `${protocol}//${window.location.host}/ws/emotion`;
+    const ws = new WebSocket(wsUrl);
+
+    ws.onopen = () => {
+        console.log('Emotion WebSocket connected:', wsUrl);
+    };
+
+    ws.onmessage = (event) => {
+        try {
+            const data = JSON.parse(event.data);
+            if (typeof data.emotionValue === 'number') {
+                applyEmotionValue(data.emotionValue);
+            }
+        } catch (err) {
+            console.error('Failed to parse WebSocket message:', err);
+        }
+    };
+
+    ws.onclose = () => {
+        console.warn('Emotion WebSocket disconnected. Reconnecting in 3s...');
+        window.setTimeout(connectEmotionWebSocket, 3000);
+    };
+}
+
+connectEmotionWebSocket();
